@@ -1,0 +1,31 @@
+% Table 1 rows: Class & |I| & |X| & >=2 NE & Literal & Relaxed & Every it. & eSGM & Corrected & U & Used in NE
+\cm & 3 & 7.4 & 28 & 0 & 0 & 1 & 0.42 & 0.46 & 0.45 & 0.38\\
+\cm & 4 & 14.6 & 46 & 3 & 0 & 1 & 0.29 & 0.34 & 0.32 & 0.24\\
+\cm & 5 & 29.0 & 55 & 3 & 2 & 1 & 0.21 & 0.26 & 0.22 & 0.16\\
+Single & 3 & 8.0 & 49 & 1 & 0 & 0 & 0.34 & 0.43 & 0.40 & 0.29\\
+Single & 4 & 10.0 & 56 & 4 & 0 & 2 & 0.28 & 0.39 & 0.36 & 0.24\\
+Single & 5 & 12.0 & 55 & 5 & 1 & 1 & 0.24 & 0.34 & 0.31 & 0.20\\
+Single & 6 & 14.0 & 76 & 10 & 0 & 2 & 0.21 & 0.32 & 0.29 & 0.18\\
+Single & 7 & 16.0 & 67 & 1 & 0 & 0 & 0.18 & 0.30 & 0.27 & 0.15\\
+Single & 8 & 18.0 & 75 & 4 & 0 & 1 & 0.17 & 0.28 & 0.25 & 0.14\\
+
+{'gen': 'cm', 'I': 3, 'games': 500, 'avgX': np.float64(7.39), 'multi': 28, 'lit': 0, 'rel': 0, 'conl': 1, 'conr': 1, 'cor': 0, 'lit_pure': 0, 'rel_pure': 0, 'szlit': np.float64(0.4207), 'szcor': np.float64(0.4628), 'U': np.float64(0.4498), 'used': np.float64(0.3847), 'corr_eq_U': 446, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 32.7735}
+{'gen': 'cm', 'I': 4, 'games': 500, 'avgX': np.float64(14.618), 'multi': 46, 'lit': 3, 'rel': 0, 'conl': 1, 'conr': 1, 'cor': 0, 'lit_pure': 2, 'rel_pure': 0, 'szlit': np.float64(0.2912), 'szcor': np.float64(0.3422), 'U': np.float64(0.3181), 'used': np.float64(0.2442), 'corr_eq_U': 375, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 98.3425}
+{'gen': 'cm', 'I': 5, 'games': 500, 'avgX': np.float64(29.048), 'multi': 55, 'lit': 3, 'rel': 2, 'conl': 1, 'conr': 1, 'cor': 0, 'lit_pure': 1, 'rel_pure': 0, 'szlit': np.float64(0.2088), 'szcor': np.float64(0.2586), 'U': np.float64(0.2228), 'used': np.float64(0.1572), 'corr_eq_U': 280, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 262.6895}
+{'gen': 'unit', 'I': 3, 'games': 500, 'avgX': np.float64(8.0), 'multi': 49, 'lit': 1, 'rel': 0, 'conl': 0, 'conr': 0, 'cor': 0, 'lit_pure': 1, 'rel_pure': 0, 'szlit': np.float64(0.3425), 'szcor': np.float64(0.4275), 'U': np.float64(0.4018), 'used': np.float64(0.287), 'corr_eq_U': 417, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 52.7233}
+{'gen': 'unit', 'I': 4, 'games': 500, 'avgX': np.float64(10.0), 'multi': 56, 'lit': 4, 'rel': 0, 'conl': 2, 'conr': 2, 'cor': 0, 'lit_pure': 4, 'rel_pure': 0, 'szlit': np.float64(0.284), 'szcor': np.float64(0.3878), 'U': np.float64(0.3604), 'used': np.float64(0.2358), 'corr_eq_U': 400, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 71.0981}
+{'gen': 'unit', 'I': 5, 'games': 500, 'avgX': np.float64(12.0), 'multi': 55, 'lit': 5, 'rel': 1, 'conl': 1, 'conr': 1, 'cor': 0, 'lit_pure': 4, 'rel_pure': 0, 'szlit': np.float64(0.237), 'szcor': np.float64(0.3392), 'U': np.float64(0.3132), 'used': np.float64(0.1992), 'corr_eq_U': 394, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 88.0397}
+{'gen': 'unit', 'I': 6, 'games': 500, 'avgX': np.float64(14.0), 'multi': 76, 'lit': 10, 'rel': 0, 'conl': 2, 'conr': 2, 'cor': 0, 'lit_pure': 10, 'rel_pure': 0, 'szlit': np.float64(0.214), 'szcor': np.float64(0.317), 'U': np.float64(0.2884), 'used': np.float64(0.1769), 'corr_eq_U': 370, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 112.5918}
+{'gen': 'unit', 'I': 7, 'games': 500, 'avgX': np.float64(16.0), 'multi': 67, 'lit': 1, 'rel': 0, 'conl': 0, 'conr': 0, 'cor': 0, 'lit_pure': 1, 'rel_pure': 0, 'szlit': np.float64(0.1829), 'szcor': np.float64(0.2981), 'U': np.float64(0.2705), 'used': np.float64(0.151), 'corr_eq_U': 360, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 128.4611}
+{'gen': 'unit', 'I': 8, 'games': 500, 'avgX': np.float64(18.0), 'multi': 75, 'lit': 4, 'rel': 0, 'conl': 1, 'conr': 1, 'cor': 0, 'lit_pure': 4, 'rel_pure': 0, 'szlit': np.float64(0.1663), 'szcor': np.float64(0.2797), 'U': np.float64(0.2528), 'used': np.float64(0.1383), 'corr_eq_U': 359, 'corr_lt_U': 0, 'unsound': 0, 'conc_readings_differ': 0, 'cpu': 155.7276}
+
+Text of Section 5:
+  share of games with >=2 NE that have a miss: literal up to 13%, relaxed up to 4%, every it. up to 4%
+  games with a miss under the literal reading: 31, of which a pure one is missed in 27; relaxed reading, pure missed: 0
+  corrected misses: 0; unsound returned profiles: 0; every-it. readings differ: 0
+  corrected sample equals U in 56% to 89% of the games of each row; smaller than U in 0 games
+  sample fractions: corrected 26% to 46%, U 22% to 45%, literal 17% to 42%, used 14% to 38%
+  ratio corrected/literal, class cm: 1.10 to 1.24
+  ratio corrected/literal, class unit: 1.25 to 1.68
+
+comparison with <repository>\reference_results_cloud\B: 4500 games, 0 differ

@@ -1,0 +1,4 @@
+fig1 literal: singleton samples with a missed equilibrium: all solutions 8 of 16, maximizers only 10 of 16
+fig1 relaxed: singleton samples with a missed equilibrium: all solutions 5 of 16, maximizers only 8 of 16
+concurrent literal: singleton samples with a missed equilibrium: all solutions 4 of 16, maximizers only 6 of 16
+concurrent relaxed: singleton samples with a missed equilibrium: all solutions 4 of 16, maximizers only 4 of 16

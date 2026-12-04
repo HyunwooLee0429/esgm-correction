@@ -1,0 +1,8 @@
+Example 1 esgm literal done [['t2', 't3'], ['t2', 't3']] #eq 1 (True, 0.0)
+Example 1 esgm relaxed done [['t2', 't3'], ['t2', 't3']] #eq 1 (True, 0.0)
+Example 1 corrected done [['t1', 't2', 't3'], ['t1', 't2', 't3']] #eq 3 (True, 0.0)
+Example 2 esgm literal done [['t0', 't1'], ['t1', 't2']] #eq 1 (True, 0.0)
+Example 2 esgm relaxed done [['t0', 't1', 't2'], ['t1', 't2']] #eq 3 (True, 0.0)
+Example 2 corrected done [['t0', 't1', 't2'], ['t1', 't2']] #eq 3 (True, 0.0)
+{"games": 210, "bad": 0, "supports_equal_to_reference": 205}
+time 36 s

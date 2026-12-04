@@ -1,0 +1,170 @@
+[
+ {
+  "m": 3,
+  "R": 400,
+  "miss": {
+   "fig1/literal": 7.5,
+   "fig1/relaxed": 2.75,
+   "concurrent/literal": 3.0,
+   "concurrent/relaxed": 3.0
+  },
+  "pmiss": {
+   "fig1/literal": 17,
+   "fig1/relaxed": 0,
+   "concurrent/literal": 0,
+   "concurrent/relaxed": 0
+  },
+  "size": {
+   "fig1/literal": 0.8141666666666667,
+   "fig1/relaxed": 0.8245833333333334,
+   "concurrent/literal": 0.8445833333333335,
+   "concurrent/relaxed": 0.8445833333333335
+  },
+  "cmiss": 0.0,
+  "csize": 0.88375,
+  "cssize": 0.87625,
+  "used": 0.53,
+  "unsound": 0,
+  "cpu": 4.611153956998351
+ },
+ {
+  "m": 4,
+  "R": 400,
+  "miss": {
+   "fig1/literal": 14.0,
+   "fig1/relaxed": 5.25,
+   "concurrent/literal": 6.0,
+   "concurrent/relaxed": 6.0
+  },
+  "pmiss": {
+   "fig1/literal": 31,
+   "fig1/relaxed": 0,
+   "concurrent/literal": 0,
+   "concurrent/relaxed": 0
+  },
+  "size": {
+   "fig1/literal": 0.81,
+   "fig1/relaxed": 0.8325,
+   "concurrent/literal": 0.8596875,
+   "concurrent/relaxed": 0.8596875
+  },
+  "cmiss": 0.0,
+  "csize": 0.9046875,
+  "cssize": 0.89625,
+  "used": 0.5153125,
+  "unsound": 0,
+  "cpu": 11.244874439001705
+ },
+ {
+  "m": 5,
+  "R": 400,
+  "miss": {
+   "fig1/literal": 26.0,
+   "fig1/relaxed": 14.75,
+   "concurrent/literal": 12.75,
+   "concurrent/relaxed": 12.75
+  },
+  "pmiss": {
+   "fig1/literal": 41,
+   "fig1/relaxed": 0,
+   "concurrent/literal": 0,
+   "concurrent/relaxed": 0
+  },
+  "size": {
+   "fig1/literal": 0.7945,
+   "fig1/relaxed": 0.8177500000000001,
+   "concurrent/literal": 0.8767500000000001,
+   "concurrent/relaxed": 0.8767500000000001
+  },
+  "cmiss": 0.0,
+  "csize": 0.9200000000000002,
+  "cssize": 0.9115000000000001,
+  "used": 0.542,
+  "unsound": 0,
+  "cpu": 25.03491699399683
+ },
+ {
+  "m": 6,
+  "R": 400,
+  "miss": {
+   "fig1/literal": 32.0,
+   "fig1/relaxed": 17.0,
+   "concurrent/literal": 9.75,
+   "concurrent/relaxed": 9.75
+  },
+  "pmiss": {
+   "fig1/literal": 54,
+   "fig1/relaxed": 0,
+   "concurrent/literal": 0,
+   "concurrent/relaxed": 0
+  },
+  "size": {
+   "fig1/literal": 0.816875,
+   "fig1/relaxed": 0.850625,
+   "concurrent/literal": 0.9139583333333333,
+   "concurrent/relaxed": 0.9139583333333333
+  },
+  "cmiss": 0.0,
+  "csize": 0.9429166666666666,
+  "cssize": 0.935625,
+  "used": 0.5564583333333333,
+  "unsound": 0,
+  "cpu": 78.36377081000091
+ },
+ {
+  "m": 7,
+  "R": 200,
+  "miss": {
+   "fig1/literal": 40.0,
+   "fig1/relaxed": 24.0,
+   "concurrent/literal": 13.0,
+   "concurrent/relaxed": 13.0
+  },
+  "pmiss": {
+   "fig1/literal": 29,
+   "fig1/relaxed": 0,
+   "concurrent/literal": 0,
+   "concurrent/relaxed": 0
+  },
+  "size": {
+   "fig1/literal": 0.8107142857142857,
+   "fig1/relaxed": 0.8453571428571428,
+   "concurrent/literal": 0.9321428571428573,
+   "concurrent/relaxed": 0.9321428571428573
+  },
+  "cmiss": 0.0,
+  "csize": 0.9471428571428572,
+  "cssize": 0.9442857142857144,
+  "used": 0.6092857142857143,
+  "unsound": 0,
+  "cpu": 130.7133119710013
+ },
+ {
+  "m": 8,
+  "R": 200,
+  "miss": {
+   "fig1/literal": 43.0,
+   "fig1/relaxed": 29.5,
+   "concurrent/literal": 15.5,
+   "concurrent/relaxed": 15.5
+  },
+  "pmiss": {
+   "fig1/literal": 27,
+   "fig1/relaxed": 0,
+   "concurrent/literal": 0,
+   "concurrent/relaxed": 0
+  },
+  "size": {
+   "fig1/literal": 0.8028125,
+   "fig1/relaxed": 0.8384375,
+   "concurrent/literal": 0.936875,
+   "concurrent/relaxed": 0.936875
+  },
+  "cmiss": 0.0,
+  "csize": 0.961875,
+  "cssize": 0.9584375,
+  "used": 0.6165625,
+  "unsound": 0,
+  "cpu": 478.13697088700087
+ }
+]

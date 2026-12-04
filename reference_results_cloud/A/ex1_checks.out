@@ -1,0 +1,6 @@
+maximizer-only fig1 missed 2
+maximizer-only concurrent missed 2
+per-player pure test from x_LB: missed 2 ['t3', 't2', 't1']
+corrected: missed 0 final ['t3', 't2', 't1'] ['t3', 't2', 't1']
+perturbations +-0.05: 3 NE and 2 missed under all four variants 2000 / 2000
+extra dominated technologies (200 random instances, |I| in 4..7): exceptions 0

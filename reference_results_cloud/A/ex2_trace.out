@@ -1,0 +1,28 @@
+nondeg True
+all solutions:
+  it 1 S ['0'] ['t1'] Phi_S [({'0': '1'}, {'t1': '1'})]
+     payoffs 0.0 3.0 u1 {'t2': np.float64(-3.0), 't1': np.float64(1.0)} u2 {'0': np.float64(0.0), 't2': np.float64(2.0)}
+     subproblem I ['t1'] []
+  it 2 S ['0', 't1'] ['t1'] Phi_S [({'t1': '1'}, {'t1': '1'})]
+     payoffs 1.0 -4.0 u1 {'t2': np.float64(-3.0)} u2 {'0': np.float64(0.0), 't2': np.float64(2.0)}
+     subproblem I [] ['0', 't2']
+  it 3 S ['0', 't1'] ['0', 't2', 't1'] Phi_S [({'0': '6/7', 't1': '1/7'}, {'t2': '1/6', 't1': '5/6'})]
+     payoffs 1.586032892321652e-17 1.9999999999999998 u1 {'t2': np.float64(-2.166666666666667)} u2 {}
+     subproblem I [] []
+     candidates literal [] relaxed [('t2', 't2')]
+maximizers only:
+  it 1 S ['0'] ['t1'] Phi_S [({'0': '1'}, {'t1': '1'})]
+     payoffs 0.0 3.0 u1 {'t2': np.float64(-3.0), 't1': np.float64(1.0)} u2 {'0': np.float64(0.0), 't2': np.float64(2.0)}
+     subproblem I ['t1'] []
+  it 2 S ['0', 't1'] ['t1'] Phi_S [({'t1': '1'}, {'t1': '1'})]
+     payoffs 1.0 -4.0 u1 {'t2': np.float64(-3.0)} u2 {'0': np.float64(0.0), 't2': np.float64(2.0)}
+     subproblem I [] ['t2']
+  it 3 S ['0', 't1'] ['t2', 't1'] Phi_S [({'0': '6/7', 't1': '1/7'}, {'t2': '1/6', 't1': '5/6'})]
+     payoffs 1.586032892321652e-17 1.9999999999999998 u1 {'t2': np.float64(-2.166666666666667)} u2 {'0': np.float64(0.0)}
+     subproblem I [] []
+     candidates literal [] relaxed [('t2', 't2')]
+fig1 literal missed (all sol.) ['pure', 'mixed'] missed (max only) ['pure', 'mixed']
+fig1 relaxed missed (all sol.) [] missed (max only) []
+concurrent literal missed (all sol.) [] missed (max only) []
+concurrent relaxed missed (all sol.) [] missed (max only) []
+labels ['0', 't2', 't1']

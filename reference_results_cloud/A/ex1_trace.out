@@ -1,0 +1,25 @@
+['none', 't3', 't2', 't1']
+[[ 0  0  0  0]
+ [ 2 12  2  2]
+ [ 3  3 -4  3]
+ [-2 -2 -2  7]]
+[[ 0  5  3  2]
+ [ 0 -5  3  2]
+ [ 0  5 10  2]
+ [ 0  5  3  4]]
+nondegenerate True
+  NE {'t3': '1/8', 't1': '7/8'} {'t3': '5/19', 't1': '14/19'} payoffs 88/19 15/4
+  NE {'t3': '1/2', 't1': '1/2'} {'t2': '5/9', 't1': '4/9'} payoffs 2 3
+  NE {'t3': '1'} {'t2': '1'} payoffs 2 3
+x_LB t2 t3
+ it 1 S ['t2'] ['t3']
+    Phi_S {'t2': '1'} {'t3': '1'}
+    subproblem I ['t3'] ['t2']
+ it 2 S ['t3', 't2'] ['t3', 't2']
+    Phi_S {'t3': '1'} {'t2': '1'}
+    subproblem I [] []
+    candidates (relaxed) []
+('fig1', 'literal') failing singleton samples 8 of 16 [('none', 'none'), ('none', 't3'), ('none', 't2'), ('t3', 'none'), ('t3', 't3'), ('t2', 't3'), ('t2', 't2'), ('t1', 't1')]
+('fig1', 'relaxed') failing singleton samples 5 of 16 [('none', 'none'), ('none', 't3'), ('none', 't2'), ('t3', 't3'), ('t2', 't3')]
+('concurrent', 'literal') failing singleton samples 4 of 16 [('none', 't3'), ('t3', 't3'), ('t2', 't3'), ('t1', 't3')]
+('concurrent', 'relaxed') failing singleton samples 4 of 16 [('none', 't3'), ('t3', 't3'), ('t2', 't3'), ('t1', 't3')]

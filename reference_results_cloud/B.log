@@ -1,0 +1,9 @@
+cm 3 500 games 25 s wall, 48 s cpu
+cm 4 500 games 63 s wall, 126 s cpu
+cm 5 500 games 158 s wall, 316 s cpu
+unit 3 500 games 27 s wall, 53 s cpu
+unit 4 500 games 36 s wall, 73 s cpu
+unit 5 500 games 46 s wall, 91 s cpu
+unit 6 500 games 56 s wall, 112 s cpu
+unit 7 500 games 68 s wall, 135 s cpu
+unit 8 500 games 77 s wall, 153 s cpu
