@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the note below."
+title: "esgm-correction: code for the note on the eSGM of Croenert and Minner (2024)"
+authors:
+  - family-names: Lee
+    given-names: Hyunwoo
+    affiliation: "Department of Industrial Engineering and Management Sciences, Northwestern University"
+    email: hyunwoo.lee@northwestern.edu
+  - family-names: Hildebrand
+    given-names: Robert
+    affiliation: "Grado Department of Industrial and Systems Engineering, Virginia Tech"
+    email: rhil@vt.edu
+license: MIT
+repository-code: "https://github.com/HyunwooLee0429/esgm-correction"
+preferred-citation:
+  type: article
+  title: "A Note on 'Equilibrium Identification and Selection in Finite Games': Counterexamples to Completeness and a Corrected Termination Certificate"
+  authors:
+    - family-names: Lee
+      given-names: Hyunwoo
+    - family-names: Hildebrand
+      given-names: Robert
+  year: 2026

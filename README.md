@@ -98,3 +98,15 @@ A, B and C were identical to `reference_results_cloud/`.
   `D_cmsize/ipgsolve/` is the package used by these scripts: the game class, the best-response oracle, the
   certification of mixed profiles, and the eSGM of CM (subproblems I and II, and `solve_esgm` with its own master
   problem `esgm._master`, which `methods.py` does not use; see `master.py` and the docstring of `esgm._master`).
+
+## Citation and license
+
+If you use this code, please cite the note:
+
+H. Lee and R. Hildebrand (2026). A Note on "Equilibrium Identification and Selection in Finite Games":
+Counterexamples to Completeness and a Corrected Termination Certificate.
+
+GitHub shows the same reference under "Cite this repository" (from `CITATION.cff`).
+
+The code is released under the MIT License (`LICENSE`): it may be used, modified and redistributed freely, provided
+that the copyright notice and the license text are kept in all copies or substantial portions of the code.
