@@ -1,0 +1,16 @@
+L=8 seed=0 budgets=[14, 14]: |X|=43,43  |U|=9,9  #NE supports=1
+   K= 4: status=done  |S|=34,34 (init [4, 3])  U subset S: True  supports equal: True  calls=[31, 32]  time=10.8s
+   K=16: status=done  |S|=16,16 (init [4, 3])  U subset S: True  supports equal: True  calls=[13, 14]  time=17.9s
+   local: status=done  |S|=9,9 (init [4, 3])  U subset S: True  supports equal: True  calls=[6, 7]  time=11.3s
+L=8 seed=1 budgets=[14, 14]: |X|=81,81  |U|=6,6  #NE supports=1
+   K= 4: status=done  |S|=71,70 (init [4, 3])  U subset S: True  supports equal: True  calls=[68, 68]  time=42.5s
+   K=16: status=done  |S|=44,46 (init [4, 3])  U subset S: True  supports equal: True  calls=[41, 44]  time=78.7s
+   local: status=done  |S|=7,7 (init [4, 3])  U subset S: True  supports equal: True  calls=[4, 5]  time=45.1s
+L=8 seed=2 budgets=[14, 14]: |X|=65,65  |U|=8,8  #NE supports=1
+   K= 4: status=done  |S|=46,46 (init [3, 3])  U subset S: True  supports equal: True  calls=[44, 44]  time=31.0s
+   K=16: status=done  |S|=19,19 (init [3, 3])  U subset S: True  supports equal: True  calls=[17, 17]  time=32.3s
+   local: status=done  |S|=8,8 (init [3, 3])  U subset S: True  supports equal: True  calls=[6, 6]  time=26.4s
+L=8 seed=3 budgets=[14, 14]: |X|=93,93  |U|=25,25  #NE supports=1
+   K= 4: status=done  |S|=77,77 (init [6, 4])  U subset S: True  supports equal: True  calls=[72, 74]  time=45.3s
+   K=16: status=done  |S|=45,46 (init [6, 4])  U subset S: True  supports equal: True  calls=[40, 43]  time=80.2s
+   local: status=done  |S|=28,29 (init [6, 4])  U subset S: True  supports equal: True  calls=[23, 26]  time=96.7s

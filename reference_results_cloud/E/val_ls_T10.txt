@@ -1,0 +1,2 @@
+T=10 seed=0 market=active: status=done  |U|=9,3  |S|=9,3  S==U: True  #NE supports full=1 sampled=1 equal=True  time=388.5s
+T=10 seed=1 market=active: status=done  |U|=8,8  |S|=8,8  S==U: True  #NE supports full=3 sampled=3 equal=True  time=387.1s

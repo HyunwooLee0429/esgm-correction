@@ -5,18 +5,21 @@ Stages (results go to results/<stage>/, wall times to results/timings.json):
   A    Examples 1 and 2, Remark 1, Proposition 2 and the repairs after it (Section 3.3),
        Section 6 (eSGM-PO / eSGM-WM)                                                     A_examples/
   B    Table 1: 9 x 500 random knapsack games with enumerated action sets            B_table1/
-  C    Section EC.2: 2,000 random bimatrix games                                     C_bimatrix/
+  C    Section EC.4: 2,000 random bimatrix games                                     C_bimatrix/
   V    validation of the corrected eSGM, the master problem and the corrected eSGM-WM on 210 small games
        D_cmsize/validate_small.py, D_cmsize/validate_wm.py
   D    Table 2 and Table EC.1: 45 knapsack games of the size studied by CM             D_cmsize/
+  E    Section EC.3: lot-sizing and facility location games (Table EC.2): brute-force validation on small
+       games, then the batch of run_revision.py (up to about 12 hours); only with --stages E     E_lotsizing_cfld/
 
 Usage (Windows: Anaconda Prompt, then `conda activate research`):
-  python run_all.py --quick                      smoke test of every stage, a few minutes, into results_quick/
-  python run_all.py                              everything
+  python run_all.py --quick                      smoke test of stages A to D, a few minutes, into results_quick/
+  python run_all.py                              stages A, B, C, V, D
   python run_all.py --stages D                   one stage (env always runs)
+  python run_all.py --stages E                   Section EC.3, about 12 hours (python run_all.py --quick --stages E: minutes)
 Options: --workers N (stages B, C; default 16), --timed-workers N (stage D, whose run times are reported in
-the note; default 8), --time-limit S (stage D, default 1800)."""
-import argparse, json, os, platform, subprocess, sys, time
+the note; default 8, also used by stage E), --time-limit S (stage D, default 1800)."""
+import argparse, json, os, platform, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = sys.executable
@@ -126,6 +129,28 @@ def main():
         sh([PY, "make_table.py", jl], cwd, os.path.join(d, "table2_rows.tex"))
         sh([PY, "make_ec_table.py", jl], cwd, os.path.join(d, "tableEC1_rows.tex"))
         sh([PY, "summarize.py", jl], cwd, os.path.join(d, "summary.txt"))
+
+    if "E" in stages:
+        print("== E: lot-sizing and facility location games"); d = os.path.join(out, "E"); os.makedirs(d, exist_ok=True)
+        cwd = os.path.join(HERE, "E_lotsizing_cfld"); t = time.time()
+        checks = [] if a.quick else [            # brute force on enumerated games; logs compared without run times
+            ("val_ls_T6_active", ["validate_lotsizing.py", "6", "3", "active"]),
+            ("val_ls_T8_active", ["validate_lotsizing.py", "8", "5", "active"]),
+            ("val_ls_T8_setup", ["validate_lotsizing.py", "8", "5", "setup"]),
+            ("val_cfld_L8", ["validate_cfld.py", "8", "4", "4,16,0", "14,14"]),
+            ("val_cfld_L10", ["validate_cfld.py", "10", "4", "16,0", "16,16"])]   # needs the full license
+        strip = lambda f: re.sub(r"time=[0-9.]+s", "time", open(f).read())
+        for name, args in checks:
+            log = os.path.join(d, name + ".txt"); sh([PY] + args, cwd, log)
+            print(f"   {name}: {'every check passed' if 'False' not in open(log).read() else 'A CHECK FAILED'}")
+            ref = os.path.join(REF, "E", name + ".txt")
+            if name.startswith("val_ls") and os.path.exists(ref):   # the final sample is U^p, so the log is deterministic
+                same = strip(ref) == strip(log)
+                print(f"   {name}: {'identical to' if same else 'DIFFERENT FROM'} reference_results_cloud/E/{name}.txt (run times aside)")
+        sh([PY, "run_revision.py", "--out", d, "--workers", str(a.timed_workers)] + (["--quick"] if a.quick else []),
+           cwd, os.path.join(out, "E.log"))
+        sh([PY, "summarize.py", d], cwd, os.path.join(d, "summary.txt"))
+        timings["E"] = time.time() - t
 
     json.dump(timings, open(tfile, "w"), indent=1)
     print("== wall times (s):", {k: round(v) for k, v in timings.items()})

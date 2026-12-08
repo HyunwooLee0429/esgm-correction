@@ -1,0 +1,5 @@
+T=8 seed=0 market=active: status=done  |U|=3,3  |S|=3,3  S==U: True  #NE supports full=1 sampled=1 equal=True  time=3.1s
+T=8 seed=1 market=active: status=done  |U|=2,2  |S|=2,2  S==U: True  #NE supports full=1 sampled=1 equal=True  time=5.4s
+T=8 seed=2 market=active: status=done  |U|=4,4  |S|=4,4  S==U: True  #NE supports full=1 sampled=1 equal=True  time=4.3s
+T=8 seed=3 market=active: status=done  |U|=4,4  |S|=4,4  S==U: True  #NE supports full=1 sampled=1 equal=True  time=5.3s
+T=8 seed=4 market=active: status=done  |U|=7,7  |S|=7,7  S==U: True  #NE supports full=3 sampled=3 equal=True  time=6.1s

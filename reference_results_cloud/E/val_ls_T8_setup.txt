@@ -1,0 +1,5 @@
+T=8 seed=0 market=setup: status=done  |U|=1,1  |S|=1,1  S==U: True  #NE supports full=1 sampled=1 equal=True  time=4.3s
+T=8 seed=1 market=setup: status=done  |U|=6,6  |S|=6,6  S==U: True  #NE supports full=5 sampled=5 equal=True  time=6.0s
+T=8 seed=2 market=setup: status=done  |U|=2,2  |S|=2,2  S==U: True  #NE supports full=1 sampled=1 equal=True  time=3.5s
+T=8 seed=3 market=setup: status=done  |U|=3,3  |S|=3,3  S==U: True  #NE supports full=3 sampled=3 equal=True  time=5.3s
+T=8 seed=4 market=setup: status=done  |U|=4,4  |S|=4,4  S==U: True  #NE supports full=3 sampled=3 equal=True  time=4.7s
