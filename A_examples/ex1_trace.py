@@ -11,7 +11,7 @@ from knap import lrs_eq, esgm, supp, exists_eq_with
 from small import esgm_pp
 from small import nondegenerate
 import sys
-v=[[-1,2,1],[0,1,4]]; c=[[6,-3,6],[3,4,-6]]   # Example 1
+v=[[-1,2,1],[0,1,4]]; c=[[6,-2,6],[3,4,-6]]   # Example 1
 I=len(v[0]); X,A,B=build(v,c,[[1]*I]*2,[1,1]); E=lrs_eq(A,B)
 lab=lambda s:'none' if sum(s)==0 else 't%d'%(list(s).index(1)+1)
 L=[lab(s) for s in X[0]]; print(L); print(A.astype(int)); print(B.astype(int))

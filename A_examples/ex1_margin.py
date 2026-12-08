@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import numpy as np, itertools
 from small import build
 from knap import lrs_eq, esgm, supp
-v=np.array([[-1,2,1],[0,1,4]]); c=np.array([[6,-3,6],[3,4,-6]])
+v=np.array([[-1,2,1],[0,1,4]]); c=np.array([[6,-2,6],[3,4,-6]])
 X,A,B=build(v.tolist(),c.tolist(),[[1,1,1]]*2,[1,1])
 lab=lambda s:'0' if sum(s)==0 else 't%d'%(list(s).index(1)+1); L=[lab(s) for s in X[0]]
 ix=lambda n:L.index(n)

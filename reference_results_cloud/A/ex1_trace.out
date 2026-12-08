@@ -1,7 +1,7 @@
 ['none', 't3', 't2', 't1']
 [[ 0  0  0  0]
  [ 1  7  1  1]
- [ 2  2 -1  2]
+ [ 2  2  0  2]
  [-1 -1 -1  5]]
 [[ 0  4  1  0]
  [ 0 -2  1  0]
@@ -19,7 +19,7 @@ x_LB t2 t3
     Phi_S {'t3': '1'} {'t2': '1'}
     subproblem I [] []
     candidates (relaxed) []
-('fig1', 'literal') failing singleton samples 8 of 16 [('none', 'none'), ('none', 't3'), ('none', 't2'), ('t3', 'none'), ('t3', 't3'), ('t2', 't3'), ('t2', 't2'), ('t1', 't1')]
-('fig1', 'relaxed') failing singleton samples 5 of 16 [('none', 'none'), ('none', 't3'), ('none', 't2'), ('t3', 't3'), ('t2', 't3')]
+('fig1', 'literal') failing singleton samples 8 of 16 [('none', 'none'), ('none', 't3'), ('none', 't2'), ('t3', 'none'), ('t3', 't3'), ('t2', 'none'), ('t2', 't3'), ('t1', 't1')]
+('fig1', 'relaxed') failing singleton samples 6 of 16 [('none', 'none'), ('none', 't3'), ('none', 't2'), ('t3', 't3'), ('t2', 'none'), ('t2', 't3')]
 ('concurrent', 'literal') failing singleton samples 4 of 16 [('none', 't3'), ('t3', 't3'), ('t2', 't3'), ('t1', 't3')]
 ('concurrent', 'relaxed') failing singleton samples 4 of 16 [('none', 't3'), ('t3', 't3'), ('t2', 't3'), ('t1', 't3')]

@@ -16,9 +16,10 @@ The unknowns are the 12 integers (v^1, c^12, v^2, c^21) in [-100, 100]. We fix t
   * Pareto: e3 gives both players more than e1 and e2;
   * Remark 1 (ii): from the singleton sample {t3} x {t1}, subproblem I adds t1 for player 1 and t2 for player 2.
 Conditions of the form "some comparison fails" are disjunctions; for each we fix the comparison that is
-required to fail (CHOICES). Every strict inequality has margin at least 1, and every "at least"
-comparison of the trace is also required with margin 1. Among the feasible integer parameter vectors, the
-mixed-integer program minimizes the sum of absolute values. The resulting game is then checked exactly:
+required to fail (CHOICES). Every other strict inequality has margin at least 1, and every
+"at least" comparison of the trace is also required with margin 1. Among the feasible integer parameter vectors, the
+mixed-integer program minimizes the sum of absolute values. The strict inequalities of the target equilibria
+(strategies outside the supports are strictly worse) are required with margin EQ_MARGIN = 1/3 instead of 1. The resulting game is then checked exactly:
 nondegeneracy, exactly three equilibria, the eSGM from x_LB under both readings of CM (22) and both orders
 of the subproblems (all solutions and maximizers only), the per-player variant, and the witness.
 
@@ -39,7 +40,8 @@ from knap import lrs_eq, esgm, supp                           # noqa: E402
 
 N = 12                        # theta = (v1[0..2], c1[0..2], v2[0..2], c2[0..2]); item k is index k-1
 V1, C1, V2, C2 = 0, 3, 6, 9
-EXAMPLE1 = np.array([-1, 2, 1, 6, -3, 6, 0, 1, 4, 3, 4, -6], float)      # Example 1 of the note
+EXAMPLE1 = np.array([-1, 2, 1, 6, -2, 6, 0, 1, 4, 3, 4, -6], float)      # Example 1 of the note
+EQ_MARGIN = 1 / 3            # margin of the strict inequalities of the target equilibria
 EXAMPLE1_PROBS = (F(1, 3), F(1, 3), F(2, 3), F(2, 3))
 # Each condition "some comparison fails" is a disjunction. We fix which comparison fails; the options of each
 # condition are listed in build_system (player 1's comparisons with the sampled strategies first, then
@@ -166,10 +168,10 @@ def build_system(probs, margin=1.0):
     for name, (x, y) in eqs.items():
         U1, U2 = u1(y), u2(x)
         s.eq(U1[1] - U1[3])
-        for i in (0, 2): s.gt(U1[1] - U1[i], f'{name} p1 t{i} worse')
+        for i in (0, 2): s.gt(U1[1] - U1[i], f'{name} p1 t{i} worse', EQ_MARGIN if s.m > 0 else 0.0)
         sp = sorted(y)
         s.eq(U2[sp[0]] - U2[sp[1]])
-        for j in set(range(4)) - set(sp): s.gt(U2[sp[0]] - U2[j], f'{name} p2 t{j} worse')
+        for j in set(range(4)) - set(sp): s.gt(U2[sp[0]] - U2[j], f'{name} p2 t{j} worse', EQ_MARGIN if s.m > 0 else 0.0)
         val[name] = (U1[1], U2[sp[0]])
     val['e1'] = (A(3, 2), B(3, 2))
     for p in (0, 1):

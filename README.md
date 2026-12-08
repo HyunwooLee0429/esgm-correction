@@ -87,8 +87,9 @@ A, B and C were identical to `reference_results_cloud/`.
   `margin.py`, `trace_k2.py`, `po_wm.py`), with imports changed only, and `ex1_repairs.py` (added 2026-12-04):
   the variants of Proposition 2 combined, and the per-player pure test adding all components of the tested
   profile; both recover e_2 and e_3 of Example 1, and the note claims no completeness guarantee for them.
-  The scripts use Example 1 of the current version of the note, v^1 = (-1, 2, 1), c^12 = (6, -3, 6),
-  v^2 = (0, 1, 4), c^21 = (3, 4, -6), found by `ex1_construct_lp.py` (added 2026-12-08), which builds the
+  The scripts use Example 1 of the current version of the note, v^1 = (-1, 2, 1), c^12 = (6, -2, 6),
+  v^2 = (0, 1, 4), c^21 = (3, 4, -6), constructed by R. Hildebrand with a linear program and reproduced by `ex1_construct_lp.py` (added
+  2026-12-08), which builds the
   mixed-integer linear program of Section EC.2 and checks every solution exactly. In `ex1_margin.py`, a
   profile that violates CM (21) contributes only its largest violation to the smallest margin.
 - `B_table1/`: `table_knap.py` and `undominated_fraction.py` merged and run in parallel over games

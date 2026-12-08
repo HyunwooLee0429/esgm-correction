@@ -5,4 +5,4 @@ Example 2 esgm literal done [['t0', 't1'], ['t1', 't2']] #eq 1 (True, 0.0)
 Example 2 esgm relaxed done [['t0', 't1', 't2'], ['t1', 't2']] #eq 3 (True, 0.0)
 Example 2 corrected done [['t0', 't1', 't2'], ['t1', 't2']] #eq 3 (True, 0.0)
 {"games": 210, "bad": 0, "supports_equal_to_reference": 205}
-time 47 s
+time 46 s

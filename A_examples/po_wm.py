@@ -11,7 +11,7 @@ import numpy as np
 from fractions import Fraction as Fr
 from small import build
 from knap import lrs_eq, supp
-v=[[-1,2,1],[0,1,4]]; c=[[6,-3,6],[3,4,-6]]
+v=[[-1,2,1],[0,1,4]]; c=[[6,-2,6],[3,4,-6]]
 X,A,B=build(v,c,[[1,1,1]]*2,[1,1]); E=lrs_eq(A,B)
 lab=lambda s:'t0' if sum(s)==0 else 't%d'%(list(s).index(1)+1); L=[lab(s) for s in X[0]]
 def pay(x,y,M): return sum(x[i]*y[j]*Fr(int(M[i,j])) for i in range(len(x)) for j in range(len(y)))
