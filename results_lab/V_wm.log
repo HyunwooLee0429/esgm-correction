@@ -1,5 +1,5 @@
-Example 1: welfare of the extreme equilibria: ['5', '5', '637/76']
-Example 1: welfare-maximal equilibrium (exact): {'t3': '1/8', 't1': '7/8'} {'t3': '5/19', 't1': '14/19'} welfare 637/76
-Example 1 corrected_wm: done welfare 8.381578947368 = 637/76: True | same profile as exact maximizer: True | certified: True
+Example 1: welfare of the extreme equilibria: ['2', '2', '5']
+Example 1: welfare-maximal equilibrium (exact): {'t3': '1/3', 't1': '2/3'} {'t3': '1/3', 't1': '2/3'} welfare 5
+Example 1 corrected_wm: done welfare 5.000000000000 = 5: True | same profile as exact maximizer: True | certified: True
 {"example1_ok": true, "games": 210, "bad": 0, "max_rel_gap": 0.0, "cm_esgm_wm_below_max": 0, "cm_esgm_wm_unfinished": 0}
-time 30 s
+time 22 s
