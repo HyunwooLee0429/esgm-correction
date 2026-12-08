@@ -6,8 +6,9 @@ sigma_t <= t (or None, coded -1, if p has not set up yet).  In period t the payo
     k^2 / b_t   with  k = max(price_t - c^p_{sigma^p_t}, 0)   if sigma^p_t is defined, and 0 otherwise,
 where price_t = (a_t + sum of c^i_{sigma^i_t} over the players i in the market) / (number in market + 1),
 CM (EC.7)-(EC.9); the total payoff subtracts f^p per setup.  Who is in the market is read as
-    market="active": players with sigma_t defined (they sell in t by (EC.7));      [default]
-    market="setup":  players with a setup in t (y_t = 1), the literal sum in (EC.8).
+    market="active": players with sigma_t defined, i.e. set up at or before t, also when their quantity
+                     under (EC.7) is zero ("Setup at or before t" in Table EC.2);        [default]
+    market="setup":  players with a setup in t (y_t = 1), the literal sum in (EC.8) ("Setup in period t").
 Either way the payoff of p in period t depends on the competitor only through her state in t.
 
 Pricing.  With states as nodes of a layered network (node (t, sigma), arcs "no setup in t+1" (t, sigma) ->

@@ -23,7 +23,7 @@ def fmt_time(v):
 
 def lot_sizing(d):
     rows = {m: read(os.path.join(d, f"ls_{m}.csv")) for m in ("setup", "active")}
-    label = {"setup": "Setup in $t$ (literal)", "active": "Sellers in $t$"}
+    label = {"setup": "Setup in period $t$", "active": "Setup at or before $t$"}
     print("Table EC.2 (lot sizing), LaTeX rows")
     for m in ("setup", "active"):
         if rows[m] is None:
@@ -43,10 +43,10 @@ def lot_sizing(d):
                   + ("" if len(s) == len(g) else f"   [{len(g) - len(s)} of {len(g)} games at the time limit]"))
     tl = [r for m in rows if rows[m] for r in rows[m] if r["status"] == "time_limit"]
     if tl:
-        p1 = [r for r in tl if int(r["calls1"]) == 0]           # player 2 never priced: player 1 still feasible
-        print(f"Footnote: {len(tl)} games at the time limit; in {len(p1)} of them the pricing problem of player 1 was "
-              f"still feasible, with {min(int(r['S0']) for r in p1)} to {max(int(r['S0']) for r in p1)} sampled "
-              f"schedules of player 1")
+        p1 = [r for r in tl if int(r["calls1"]) == 0]           # players are priced in turn; player 2 never priced
+        print(f"Footnote: in {len(p1)} of the {len(tl)} runs at the time limit, the time limit was reached while pricing "
+              f"player 1, before pricing began for player 2 ({min(int(r['S0']) for r in p1)} to "
+              f"{max(int(r['S0']) for r in p1)} sampled schedules of player 1)")
         print(f"  certified: {all(r['certified'] == 'True' for m in rows if rows[m] for r in rows[m] if r['status'] == 'done')}")
 
 

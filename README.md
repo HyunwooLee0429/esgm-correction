@@ -125,8 +125,9 @@ A, B and C were identical to `reference_results_cloud/`.
   `core.py`: Gurobi settings, the sample, the master problem (IESDS, then MIP-Nash with one equilibrium per
   support), the corrected eSGM loop, and brute-force helpers. `lotsizing.py`: the competitive lot-sizing game of
   CM (their Section EC.5) with the exact pricing problem of Section EC.3 (competitor beliefs as node flows of the
-  state network) and best responses by dynamic programming; `market="active"` lets every player that sells in t
-  form the price, `market="setup"` is the literal reading of CM (EC.8). `cfld.py`: the facility location and design
+  state network) and best responses by dynamic programming; `market="setup"` is the literal reading of CM (EC.8)
+  ("Setup in period t" in Table EC.2), `market="active"` lets every player that has set up at or before t form the
+  price, also when her quantity under CM (EC.7) is zero ("Setup at or before t"). `cfld.py`: the facility location and design
   game of CM (their Section 3.2) on synthetic instances (the benchmark data of Beresnev (2018) used by CM are not
   included), with two sound outer relaxations of the pricing problem: `local` (local configurations per customer,
   consistent through the competitor's mean decision; customers with more than `max_configs` local configurations
