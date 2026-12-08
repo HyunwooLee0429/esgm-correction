@@ -71,9 +71,8 @@ Stage E (Section EC.3), run on 2026-12-07 and 2026-12-08 on the same machine wit
 `E_lotsizing_cfld/run_revision.py` (8 workers, one Gurobi thread each): `results_lab/E/ls_active.csv`,
 `ls_setup.csv` (Table EC.2), `cfld_local.csv`, `cfld_bucket.csv` (facility location games with 50 locations).
 `python E_lotsizing_cfld/summarize.py results_lab/E` prints the rows of Table EC.2 and the runs behind the
-facility location paragraph. The runs with budgets (40, 40) exceeded the memory of the machine in both
-attempts, first with up to 5,000 and then with up to 2,000 local configurations per customer; these rows are in
-`cfld_local_out_of_memory.csv`. A run that stopped at the time limit in the master problem reports in `n_eq` the
+facility location paragraph. The three runs with budgets (40, 40) exceeded the memory of the machine
+(`cfld_local_out_of_memory.csv`). A run that stopped at the time limit in the master problem reports in `n_eq` the
 supports found until then.
 
 ## Reference results (`reference_results_cloud/`)
