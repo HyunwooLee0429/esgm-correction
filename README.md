@@ -68,7 +68,7 @@ counts) and the generated table rows; `results_lab/B_summary.txt` for Table 1; `
 `results_lab/V_wm.log` for stage V (`V_wm.log` from a run of stage V on 2026-11-26 on the same machine).
 
 Stage E (Section EC.3), run on 2026-12-07 and 2026-12-08 on the same machine with
-`E_lotsizing_cfld/run_revision.py` (8 workers, one Gurobi thread each): `results_lab/E/ls_active.csv`,
+`E_lotsizing_cfld/run_ec3.py` (8 workers, one Gurobi thread each): `results_lab/E/ls_active.csv`,
 `ls_setup.csv` (Table EC.2), `cfld_local.csv`, `cfld_bucket.csv` (facility location games with 50 locations).
 `python E_lotsizing_cfld/summarize.py results_lab/E` prints the rows of Table EC.2 and the runs behind the
 facility location paragraph. The three runs with budgets (40, 40) exceeded the memory of the machine
@@ -133,7 +133,7 @@ A, B and C were identical to `reference_results_cloud/`.
   fall back to buckets) and `bucket` (competitor attractions grouped into intervals). `validate_lotsizing.py` and
   `validate_cfld.py` enumerate all strategies of small games and check that the final sample equals (lot sizing)
   or contains (facility location) the set U^p of strategies that are not strictly dominated, and that the
-  equilibrium supports equal those of the full game. `run_revision.py` runs the batch of Section EC.3 in parallel;
+  equilibrium supports equal those of the full game. `run_ec3.py` runs the batch of Section EC.3 in parallel;
   finished jobs are appended to the CSV files at once and skipped on a restart. `run_lotsizing.py` and
   `run_cfld.py` run single settings; `summarize.py` prints Table EC.2. Every returned equilibrium is certified
   against the full game by an exact best response (dynamic programming for lot sizing, a MILP for facility location).

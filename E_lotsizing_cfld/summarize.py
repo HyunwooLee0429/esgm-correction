@@ -1,4 +1,4 @@
-"""Numbers of Section EC.3 from the CSV files written by run_revision.py.
+"""Numbers of Section EC.3 from the CSV files written by run_ec3.py.
 
     python summarize.py DIR        # DIR holds ls_active.csv, ls_setup.csv, cfld_local.csv, cfld_bucket.csv
 

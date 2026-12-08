@@ -10,14 +10,14 @@ L=10 seed=2 budgets=[16, 16]: |X|=139,139  |U|=7,7  #NE supports=3
 L=10 seed=3 budgets=[16, 16]: |X|=147,147  |U|=26,26  #NE supports=1
    K=16: status=done  |S|=58,58 (init [5, 4])  U subset S: True  supports equal: True  calls=[54, 55]  time=140.5s
 Traceback (most recent call last):
-  File "/home/claude/esgm-revision/validate_cfld.py", line 55, in <module>
+  File "E_lotsizing_cfld/validate_cfld.py", line 55, in <module>
     res = corrected_esgm(WithK(g, K), time_limit=1800, seed=seed)
-  File "/home/claude/esgm-revision/core.py", line 181, in corrected_esgm
+  File "E_lotsizing_cfld/core.py", line 181, in corrected_esgm
     x, complete = pr.solve(smp.keys[p], tl)
                   ~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/home/claude/esgm-revision/cfld.py", line 248, in solve
+  File "E_lotsizing_cfld/cfld.py", line 248, in solve
     out = pricing_outcome(m, self.t)
-  File "/home/claude/esgm-revision/core.py", line 54, in pricing_outcome
+  File "E_lotsizing_cfld/core.py", line 54, in pricing_outcome
     m.optimize()
     ~~~~~~~~~~^^
   File "src/gurobipy/_model.pyx", line 1032, in gurobipy._model.Model.optimize

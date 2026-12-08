@@ -1,10 +1,10 @@
 """Experiments of Section EC.3 (Table EC.2 and the facility location paragraph); full Gurobi license needed.
 
-    python run_revision.py --stages env          # versions, CPU and license check only
-    python run_revision.py --quick               # smoke test, small sizes, writes ../results_quick/E/ (a few minutes)
-    python run_revision.py                       # everything, writes ../results/E/
-    python run_revision.py --workers 8 --only ls # one experiment family (ls or cfld)
-    python run_revision.py --out DIR             # another output folder
+    python run_ec3.py --stages env          # versions, CPU and license check only
+    python run_ec3.py --quick               # smoke test, small sizes, writes ../results_quick/E/ (a few minutes)
+    python run_ec3.py                       # everything, writes ../results/E/
+    python run_ec3.py --workers 8 --only ls # one experiment family (ls or cfld)
+    python run_ec3.py --out DIR             # another output folder
 
 Jobs run in parallel (one Gurobi thread each).  Each finished job is appended at once to its CSV file, and jobs
 already in the CSV are skipped, so the run can be stopped and restarted.  Keep the computer from sleeping.

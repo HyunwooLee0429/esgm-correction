@@ -10,7 +10,7 @@ Stages (results go to results/<stage>/, wall times to results/timings.json):
        D_cmsize/validate_small.py, D_cmsize/validate_wm.py
   D    Table 2 and Table EC.1: 45 knapsack games of the size studied by CM             D_cmsize/
   E    Section EC.3: lot-sizing and facility location games (Table EC.2): brute-force validation on small
-       games, then the batch of run_revision.py (up to about 12 hours); only with --stages E     E_lotsizing_cfld/
+       games, then the batch of run_ec3.py (up to about 12 hours); only with --stages E          E_lotsizing_cfld/
 
 Usage (Windows: Anaconda Prompt, then `conda activate research`):
   python run_all.py --quick                      smoke test of stages A to D, a few minutes, into results_quick/
@@ -147,7 +147,7 @@ def main():
             if name.startswith("val_ls") and os.path.exists(ref):   # the final sample is U^p, so the log is deterministic
                 same = strip(ref) == strip(log)
                 print(f"   {name}: {'identical to' if same else 'DIFFERENT FROM'} reference_results_cloud/E/{name}.txt (run times aside)")
-        sh([PY, "run_revision.py", "--out", d, "--workers", str(a.timed_workers)] + (["--quick"] if a.quick else []),
+        sh([PY, "run_ec3.py", "--out", d, "--workers", str(a.timed_workers)] + (["--quick"] if a.quick else []),
            cwd, os.path.join(out, "E.log"))
         sh([PY, "summarize.py", d], cwd, os.path.join(d, "summary.txt"))
         timings["E"] = time.time() - t

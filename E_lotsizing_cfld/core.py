@@ -41,7 +41,7 @@ def new_model():
     m = gp.Model(env=env())
     m.Params.Threads = 1
     # memory: move the branch-and-bound tree to disk (temp folder, not the synced code folder) beyond 0.5 GB,
-    # and stop with an error instead of exhausting the machine if ESGM_MEMLIMIT_GB is set (run_revision.py)
+    # and stop with an error instead of exhausting the machine if ESGM_MEMLIMIT_GB is set (run_ec3.py)
     m.Params.NodefileStart = 0.5
     m.Params.NodefileDir = tempfile.gettempdir()
     if os.environ.get("ESGM_MEMLIMIT_GB"):
