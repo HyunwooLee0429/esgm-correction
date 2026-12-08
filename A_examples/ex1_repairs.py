@@ -12,7 +12,7 @@ from small import build
 from knap import lrs_eq, supp, exists_eq_with
 from esgm_variants import priced
 
-v = [[-2, 3, 2], [2, 3, 5]]; c = [[9, -7, 10], [2, 7, -10]]
+v = [[-1, 2, 1], [0, 1, 4]]; c = [[6, -3, 6], [3, 4, -6]]
 X, A, B = build(v, c, [[1, 1, 1]] * 2, [1, 1]); E = lrs_eq(A, B)
 lab = lambda s: 'none' if sum(s) == 0 else 't%d' % (list(s).index(1) + 1)
 L = [lab(s) for s in X[0]]

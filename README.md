@@ -36,7 +36,7 @@ i9-13900F), `--time-limit 1800` (stage D, per method and game).
 | stage | what | note | folder |
 |---|---|---|---|
 | env | versions, CPU, Gurobi license (a 3,000-variable test model; stops if the license is size-limited) | | `run_all.py` |
-| A | Example 1 (trace, nondegeneracy, exact payoffs, singleton initial samples), Remark 1 (margins, perturbations, added technologies), Proposition 2 (maximizer-only and per-player variants) and the two repairs at the end of Section 3.3 that recover Example 1 (`ex1_repairs.py`), Example 2 (trace), Section 6 (eSGM-PO, eSGM-WM) | Sec. 3, 6 | `A_examples/` |
+| A | Example 1 (trace, nondegeneracy, exact payoffs, singleton initial samples), Remark 1 (margins, perturbations, added technologies), Proposition 2 (maximizer-only and per-player variants) and the two repairs at the end of Section 3.3 that recover Example 1 (`ex1_repairs.py`), Example 2 (trace), Section 6 (eSGM-PO, eSGM-WM), and the construction of Example 1 by a mixed-integer linear program (`ex1_construct_lp.py`) | Sec. 3, 6, EC.2 | `A_examples/` |
 | B | Table 1: 9 rows x 500 random knapsack games with enumerated action sets, and the numbers quoted with it | Sec. 5 | `B_table1/` |
 | C | 2,000 random bimatrix games | EC.2 | `C_bimatrix/` |
 | V | validation of the corrected eSGM and of the master problem on 210 small games against exact equilibria; validation of the corrected eSGM-WM (Example 1 and the same 210 games) against the maximal welfare over the exact extreme equilibria | EC.1, Sec. 6 | `D_cmsize/validate_small.py`, `D_cmsize/validate_wm.py` |
@@ -87,6 +87,10 @@ A, B and C were identical to `reference_results_cloud/`.
   `margin.py`, `trace_k2.py`, `po_wm.py`), with imports changed only, and `ex1_repairs.py` (added 2026-12-04):
   the variants of Proposition 2 combined, and the per-player pure test adding all components of the tested
   profile; both recover e_2 and e_3 of Example 1, and the note claims no completeness guarantee for them.
+  The scripts use Example 1 of the current version of the note, v^1 = (-1, 2, 1), c^12 = (6, -3, 6),
+  v^2 = (0, 1, 4), c^21 = (3, 4, -6), found by `ex1_construct_lp.py` (added 2026-12-08), which builds the
+  mixed-integer linear program of Section EC.2 and checks every solution exactly. In `ex1_margin.py`, a
+  profile that violates CM (21) contributes only its largest violation to the smallest margin.
 - `B_table1/`: `table_knap.py` and `undominated_fraction.py` merged and run in parallel over games
   (same generators and seeds: 700 + |I| for class CM, 800 + |I| for class Single); `summarize_table1.py`.
 - `C_bimatrix/`: `table.py` run in parallel over games (same seed 20261004).

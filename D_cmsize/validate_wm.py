@@ -5,7 +5,7 @@ of two polytopes whose vertices are extreme equilibria, and the welfare x^T (A +
 product it is maximized at a pair of vertices.  Hence the maximal welfare over all equilibria equals the
 maximal welfare over the extreme equilibria, which exact_ne computes in rational arithmetic.
 
-(a) Example 1 of the note: corrected_wm returns e_3, with total payoff 637/76.
+(a) Example 1 of the note: corrected_wm returns e_3, with total payoff 5.
 (b) The 210 small games of validate_small.py (same generators and seeds): the welfare of the profile returned
     by corrected_wm equals the maximal welfare over the exact extreme equilibria, and the profile is certified
     against the full action sets (best-response MILPs).
@@ -71,9 +71,9 @@ lab = lambda s: 't0' if s.sum() == 0 else 't%d' % (int(np.argmax(s)) + 1)
 show = lambda vec, Xp: {lab(Xp[i]): str(vec[i]) for i in range(len(vec)) if vec[i]}
 print("Example 1: welfare of the extreme equilibria:", sorted(str(v) for v in vals))
 print("Example 1: welfare-maximal equilibrium (exact):", show(estar[0], X[0]), show(estar[1], X[1]), "welfare", wstar)
-print("Example 1 corrected_wm:", r["status"], "welfare %.12f" % w, "= 637/76:", abs(w - 637 / 76) < 1e-9,
+print("Example 1 corrected_wm:", r["status"], "welfare %.12f" % w, "= 5:", abs(w - 5) < 1e-9,
       "| same profile as exact maximizer:", same, "| certified:", ok)
-ex1_ok = r["status"] == "done" and ok and same and wstar == Fraction(637, 76) and abs(w - 637 / 76) < 1e-9
+ex1_ok = r["status"] == "done" and ok and same and wstar == Fraction(5) and abs(w - 5) < 1e-9
 
 # (b), (c) the 210 small games of validate_small.py
 rng = np.random.default_rng(11)

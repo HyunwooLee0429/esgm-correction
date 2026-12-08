@@ -5,11 +5,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import numpy as np, itertools
 from small import build
 from knap import lrs_eq, esgm, supp
-v=np.array([[-2,3,2],[2,3,5]]); c=np.array([[9,-7,10],[2,7,-10]])
+v=np.array([[-1,2,1],[0,1,4]]); c=np.array([[6,-3,6],[3,4,-6]])
 X,A,B=build(v.tolist(),c.tolist(),[[1,1,1]]*2,[1,1])
 lab=lambda s:'0' if sum(s)==0 else 't%d'%(list(s).index(1)+1); L=[lab(s) for s in X[0]]
 ix=lambda n:L.index(n)
-# all comparisons that decide the trace: x_LB, and at S1={t2}x{t3} and S2={t2,t3}^2 every comparison in subproblem I (pure Phi_S) and CM-21 for every profile
+# all comparisons that decide the trace: x_LB, and at S1={t2}x{t3} and S2={t2,t3}^2 every comparison in subproblem I
+# (pure Phi_S) and, for every profile outside S, CM-21: the largest violation if it fails, all comparisons if it holds
 diffs=[]
 vals1=sorted([v[0]@s for s in X[0]]); vals2=sorted([v[1]@s for s in X[1]])
 diffs+= [vals1[-1]-vals1[-2], vals2[-1]-vals2[-2]]
@@ -18,7 +19,11 @@ for (S1,S2,w) in [({ix('t2')},{ix('t3')},(ix('t2'),ix('t3'))),({ix('t2'),ix('t3'
     diffs+=[A[x,j]-A[i,j] for x in range(4) if x not in S1]+[B[i,y]-B[i,j] for y in range(4) if y not in S2]
     for x in range(4):
         for y in range(4):
-            diffs+=[A[x,y]-A[s,y] for s in S1 if s!=x]+[B[x,y]-B[x,s] for s in S2 if s!=y]
+            if x in S1 and y in S2: continue
+            d=[A[x,y]-A[s,y] for s in S1 if s!=x]+[B[x,y]-B[x,s] for s in S2 if s!=y]
+            # a profile that violates CM (21) keeps violating it as long as its largest violation does;
+            # a profile that satisfies it keeps satisfying it as long as all its comparisons do
+            diffs+=[max(-a for a in d if a<0)] if min(d)<0 else d
 # dominance in sampled game of iteration 2: t3 vs t2 for player 1, and player 2 best response to t3
 diffs+=[A[ix('t3'),ix('t2')]-A[ix('t2'),ix('t2')],A[ix('t3'),ix('t3')]-A[ix('t2'),ix('t3')],B[ix('t3'),ix('t2')]-B[ix('t3'),ix('t3')]]
 print('min |margin| over all decisive comparisons:',min(abs(d) for d in diffs),' zero margins:',sum(1 for d in diffs if d==0))

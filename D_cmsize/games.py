@@ -31,5 +31,5 @@ def unit_game(v1, c12, v2, c21, name="unit"):
     return knapsack_game([v1, v2], [[None, c12], [c21, None]], [np.ones(I)] * 2, [1, 1], name=name)
 
 
-EXAMPLE1 = ((-2, 3, 2), (9, -7, 10), (2, 3, 5), (2, 7, -10))   # Example 1 of the note
+EXAMPLE1 = ((-1, 2, 1), (6, -3, 6), (0, 1, 4), (3, 4, -6))   # Example 1 of the note
 EXAMPLE2 = ((-5, -3), (6, 5), (3, 2), (-7, 7))                   # Example 2 of the note

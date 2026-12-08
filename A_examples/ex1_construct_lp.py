@@ -15,14 +15,15 @@ The unknowns are the 12 integers (v^1, c^12, v^2, c^21) in [-100, 100]. We fix t
     CM (21) for player 2;
   * Pareto: e3 gives both players more than e1 and e2;
   * Remark 1 (ii): from the singleton sample {t3} x {t1}, subproblem I adds t1 for player 1 and t2 for player 2.
-Conditions of the form "some comparison fails" are disjunctions; each is resolved by the comparison that
-fails in Example 1 (the template). Every strict inequality has margin at least 1, and every "at least"
+Conditions of the form "some comparison fails" are disjunctions; for each we fix the comparison that is
+required to fail (CHOICES). Every strict inequality has margin at least 1, and every "at least"
 comparison of the trace is also required with margin 1. Among the feasible integer parameter vectors, the
 mixed-integer program minimizes the sum of absolute values. The resulting game is then checked exactly:
 nondegeneracy, exactly three equilibria, the eSGM from x_LB under both readings of CM (22) and both orders
 of the subproblems (all solutions and maximizers only), the per-player variant, and the witness.
 
-Usage: python ex1_construct_lp.py            (template check, then a search over probabilities in thirds and halves)
+Usage: python ex1_construct_lp.py   (a search over probabilities in {1/3, 1/2, 2/3}; Example 1 is the solution with the
+       smallest sum of absolute values)
 """
 import itertools
 import os
@@ -38,8 +39,50 @@ from knap import lrs_eq, esgm, supp                           # noqa: E402
 
 N = 12                        # theta = (v1[0..2], c1[0..2], v2[0..2], c2[0..2]); item k is index k-1
 V1, C1, V2, C2 = 0, 3, 6, 9
-TEMPLATE = np.array([-2, 3, 2, 9, -7, 10, 2, 3, 5, 2, 7, -10], float)     # Example 1
-TEMPLATE_PROBS = (F(1, 2), F(4, 9), F(7, 8), F(14, 19))
+EXAMPLE1 = np.array([-1, 2, 1, 6, -3, 6, 0, 1, 4, 3, 4, -6], float)      # Example 1 of the note
+EXAMPLE1_PROBS = (F(1, 3), F(1, 3), F(2, 3), F(2, 3))
+# Each condition "some comparison fails" is a disjunction. We fix which comparison fails; the options of each
+# condition are listed in build_system (player 1's comparisons with the sampled strategies first, then
+# player 2's), and CHOICES gives the index of the option that is required to fail.
+CHOICES = {
+    'it1 (21) fails at (0,0)': 1,
+    'it1 (21) fails at (0,1)': 0,
+    'it1 (21) fails at (0,2)': 1,
+    'it1 (21) fails at (0,3)': 0,
+    'it1 (21) fails at (1,0)': 0,
+    'it1 (21) fails at (1,1)': 1,
+    'it1 (21) fails at (1,2)': 1,
+    'it1 (21) fails at (1,3)': 0,
+    'it1 (21) fails at (2,0)': 1,
+    'it1 (21) fails at (2,1)': 1,
+    'it1 (21) fails at (3,0)': 0,
+    'it1 (21) fails at (3,1)': 0,
+    'it2 (21) fails at (0,0)': 3,
+    'it2 (21) fails at (0,1)': 0,
+    'it2 (21) fails at (0,2)': 1,
+    'it2 (21) fails at (0,3)': 1,
+    'it2 (21) fails at (1,0)': 0,
+    'it2 (21) fails at (1,1)': 3,
+    'it2 (21) fails at (1,2)': 1,
+    'it2 (21) fails at (1,3)': 1,
+    'it2 (21) fails at (2,0)': 2,
+    'it2 (21) fails at (2,1)': 2,
+    'it2 (21) fails at (3,0)': 2,
+    'it2 (21) fails at (3,1)': 0,
+    'G1/P2b p2 t0 vs t0': 1,
+    'G1/P2b p2 t1 vs t0': 1,
+    'G1/P2b p2 t0 vs t1': 1,
+    'G1/P2b p2 t1 vs t1': 1,
+    'G1/P2b p2 t0 vs t2': 0,
+    'G1/P2b p2 t1 vs t2': 0,
+    'G1/P2b p2 t0 vs t3': 0,
+    'G1/P2b p2 t1 vs t3': 0,
+    'P2b p1 t0 vs t0': 0,
+    'P2b p1 t0 vs t1': 0,
+    'P2b p1 t0 vs t2': 1,
+    'P2b p1 t0 vs t3': 1,
+    'G3 (t1,t1) fails for p2': 1,
+}
 
 
 def e(k):
@@ -69,9 +112,8 @@ class System:
         self.E.append(r)
 
     def some_fails(self, options, name):
-        """At least one r in options with r . theta >= margin; resolved by the template."""
-        vals = [r @ TEMPLATE for r in options]
-        self.gt(options[int(np.argmax(vals))], name)
+        """At least one r in options with r . theta >= margin; we require the option CHOICES[name]."""
+        self.gt(options[CHOICES[name]], name)
 
 
 def build_system(probs, margin=1.0):
@@ -101,11 +143,11 @@ def build_system(probs, margin=1.0):
         s.some_fails([A(t, j) - A(i, j) for t in S1] + [B(i, t) - B(i, j) for t in S2], f'it2 (21) fails at ({i},{j})')
     # Proposition 2(a): one sampled strategy beats each unsampled one against every sampled pure strategy
     for x in (0, 1):
-        s_best = max((3, 2), key=lambda t: min((A(t, y) - A(x, yy)) @ TEMPLATE for y in S2 for yy in S2))
+        s_best = 3                                         # t3 beats t0 and t1 of player 1
         for y in S2:
             for yy in S2: s.gt(A(s_best, y) - A(x, yy), f'CURB p1 t{x}')
     for y in (0, 1):
-        s_best = max((2, 3), key=lambda t: min((B(x, t) - B(xx, y)) @ TEMPLATE for x in S1 for xx in S1))
+        s_best = 2                                         # t2 beats t0 and t1 of player 2
         for x in S1:
             for xx in S1: s.gt(B(x, s_best) - B(xx, y), f'CURB p2 t{y}')
     # Proposition 2(b) and G1: against every pure strategy of the competitor, t0 and t1 of player 2 and t0
@@ -178,22 +220,21 @@ def report(theta, probs):
 
 
 if __name__ == '__main__':
-    print('Template (Example 1): minimum slack of each constraint group with its own probabilities')
-    s = build_system(TEMPLATE_PROBS, margin=0.0)
-    G = np.array(s.G); sl = G @ TEMPLATE
-    worst = sorted(zip(sl, s.names))[:5]
-    print('  smallest slacks:', [(round(float(a), 3), n) for a, n in worst])
-    print('  equalities hold:', bool(np.allclose(np.array(s.E) @ TEMPLATE, 0)))
-    print('Template probabilities, margin 1, minimal parameters:')
-    th = solve(build_system(TEMPLATE_PROBS))
-    if th is None: print('  infeasible')
-    else: report(th, TEMPLATE_PROBS)
+    s = build_system(EXAMPLE1_PROBS, margin=0.0)
+    G = np.array(s.G)
+    print('Example 1 satisfies the system with its probabilities: smallest slack',
+          float((G @ EXAMPLE1).min()), '| equalities hold:', bool(np.allclose(np.array(s.E) @ EXAMPLE1, 0)))
     grid = [F(1, 3), F(1, 2), F(2, 3)]
     found = []
     for probs in itertools.product(grid, repeat=4):
         th = solve(build_system(probs))
         if th is not None: found.append((int(np.abs(th).sum()), probs, th))
-    print(f'Probabilities in {{1/3, 1/2, 2/3}}: {len(found)} of 81 feasible')
-    for score, probs, th in sorted(found, key=lambda z: z[0])[:5]:
-        print(' probs (a, b, g, d) =', tuple(str(p) for p in probs))
-        report(th, probs)
+    print(f'Probabilities (a, b, g, d) in {{1/3, 1/2, 2/3}}^4: {len(found)} of 81 systems feasible; all solutions checked exactly')
+    n_ok = 0
+    for score, probs, th in sorted(found, key=lambda z: z[0]):
+        print(' (a, b, g, d) =', tuple(str(p) for p in probs))
+        n_ok += report(th, probs)
+    best = min(found, key=lambda z: z[0])
+    print(f'{n_ok} of {len(found)} solutions have all roles; the smallest sum of absolute values,', best[0],
+          ', is attained with (a, b, g, d) =', tuple(str(p) for p in best[1]),
+          'by Example 1:', bool(np.array_equal(best[2], EXAMPLE1)))

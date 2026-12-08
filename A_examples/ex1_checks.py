@@ -9,7 +9,7 @@ from knap import lrs_eq, esgm, supp, exists_eq_with
 from esgm_variants import priced
 from small import nondegenerate
 from small import esgm_pp
-v=np.array([[-2,3,2],[2,3,5]]); c=np.array([[9,-7,10],[2,7,-10]])
+v=np.array([[-1,2,1],[0,1,4]]); c=np.array([[6,-3,6],[3,4,-6]])
 X,A,B=build(v.tolist(),c.tolist(),[[1,1,1]]*2,[1,1]); E=lrs_eq(A,B)
 lab=lambda s:'none' if sum(s)==0 else 't%d'%(list(s).index(1)+1); L=[lab(s) for s in X[0]]
 i0=L.index('t2'); j0=L.index('t3')

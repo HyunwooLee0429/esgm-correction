@@ -74,7 +74,7 @@ def main():
 
     if "A" in stages:
         print("== A: examples"); d = os.path.join(out, "A"); os.makedirs(d, exist_ok=True)
-        scripts = ["ex1_trace", "ex2_trace", "po_wm", "ex1_repairs"] + ([] if a.quick else ["ex1_margin", "ex1_checks", "ex1_singletons_maxonly"])
+        scripts = ["ex1_trace", "ex2_trace", "po_wm", "ex1_repairs"] + ([] if a.quick else ["ex1_margin", "ex1_checks", "ex1_singletons_maxonly", "ex1_construct_lp"])
         t = time.time()
         procs = [(s, subprocess.Popen([PY, s + ".py"], cwd=os.path.join(HERE, "A_examples"), stdout=open(os.path.join(d, s + ".out"), "w"),
                                       stderr=subprocess.STDOUT)) for s in scripts]      # independent, single-threaded
