@@ -5,6 +5,8 @@ Games': Counterexamples to Completeness and a Corrected Termination Certificate"
 Minner (2024, Operations Research 72(2):816-831): counterexamples, the corrected eSGM (belief pricing), and every
 computation of the note, run on one machine.
 
+Preprint: arXiv:2612.13689, https://arxiv.org/abs/2612.13689
+
 Numbering: section and table numbers below follow the Operations Research version of the note, whose e-companion
 has Sections EC.1 to EC.4 and Tables EC.1 and EC.2. In the arXiv version these are Appendices A to D and Tables 3
 and 4; all other numbers (Examples, Propositions, Remarks, Sections 1 to 6, Tables 1 and 2) are the same.
@@ -144,7 +146,20 @@ A, B and C were identical to `reference_results_cloud/`.
 If you use this code, please cite the note:
 
 H. Lee and R. Hildebrand (2026). A Note on "Equilibrium Identification and Selection in Finite Games":
-Counterexamples to Completeness and a Corrected Termination Certificate.
+Counterexamples to Completeness and a Corrected Termination Certificate. arXiv:2612.13689.
+https://arxiv.org/abs/2612.13689
+
+```bibtex
+@misc{LeeHildebrand2026eSGM,
+  author        = {Lee, Hyunwoo and Hildebrand, Robert},
+  title         = {A Note on ``{Equilibrium Identification and Selection in Finite Games}'': Counterexamples to
+                   Completeness and a Corrected Termination Certificate},
+  year          = {2026},
+  eprint        = {2612.13689},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.13689}
+}
+```
 
 GitHub shows the same reference under "Cite this repository" (from `CITATION.cff`).
 
